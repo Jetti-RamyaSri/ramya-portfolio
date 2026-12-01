@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramya Sri Jetti – Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F6FB;--ink:#1E2142;--muted:#565A7C;--line:#D5D8EA;--accent:#B3154F;--chip:#E6E8F6;--redact:#1E2142;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14152B;--ink:#ECEDFA;--muted:#A5A9CC;--line:#2E3058;--accent:#FF86AE;--chip:#23254A;--redact:#ECEDFA;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14152B;--ink:#ECEDFA;--muted:#A5A9CC;--line:#2E3058;--accent:#FF86AE;--chip:#23254A;--redact:#ECEDFA;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:3rem 1.25rem 4rem}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;line-height:1.1;margin:0}
+h1{font-size:clamp(2.6rem,8vw,4.6rem);font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.7rem;font-weight:700;margin:3.5rem 0 1.2rem;letter-spacing:-.01em}
+h3{font-size:1.25rem;font-weight:500}
+p{margin:0 0 1rem;max-width:68ch}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.role{font-size:1.25rem;color:var(--muted);margin:.8rem 0 1.4rem;max-width:40ch}
+.links{display:flex;flex-wrap:wrap;gap:.5rem 1.4rem;font-weight:600}
+.status{margin-top:1.2rem;color:var(--muted);font-size:.95rem}
+.demo{margin-top:2.6rem;border:2px solid var(--ink);border-radius:14px;padding:1.2rem 1.3rem}
+.demo p.label{margin:0 0 .6rem;font-weight:600;font-size:.95rem;color:var(--muted)}
+.msg{font-size:1.1rem;margin:0 0 1rem;min-height:3.4em}
+.tok{display:none;background:var(--redact);color:var(--bg);border-radius:4px;padding:0 .35em;font-size:.85em;font-weight:600}
+.demo.on .tok{display:inline}.demo.on .raw{display:none}
+button.toggle{font:600 1rem Figtree,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:.6rem 1.2rem;cursor:pointer}
+:root[data-theme="dark"] button.toggle{color:#14152B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.toggle{color:#14152B}}
+.demo small{display:block;margin-top:.8rem;color:var(--muted)}
+.proj{border-left:4px solid var(--accent);padding:.2rem 0 .2rem 1.1rem;margin-bottom:2rem}
+.proj p{margin:.4rem 0}
+.tech{color:var(--muted);font-size:.95rem}
+.proj ul,.job ul{margin:.5rem 0 0;padding-left:1.2rem}
+.proj li,.job li{margin-bottom:.4rem;max-width:68ch}
+.job{margin-bottom:1.6rem}
+.when{color:var(--muted);font-size:.95rem;margin:.2rem 0 .4rem}
+.skills dt{font-weight:600;margin-top:1rem}.skills dd{margin:.2rem 0 0;color:var(--muted)}
+footer{margin-top:3.5rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--muted);font-size:.95rem}
+@media (prefers-reduced-motion:no-preference){.tok{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Ramya Sri Jetti</h1>
+<p class="role">Frontend developer who builds AI features that are safe to ship.</p>
+<div class="links">
+<a href="https://github.com/Jetti-RamyaSri">GitHub</a>
+<a href="https://linkedin.com/in/ramya-sri-jetti-baa23a256">LinkedIn</a>
+<a href="mailto:ramyasrijetti31@gmail.com">ramyasrijetti31@gmail.com</a>
+</div>
+<p class="status">Hyderabad, India. Immediate joiner.</p>
+
+<div class="demo" id="demo">
+<p class="label">Try it: what my gateway sends to the AI model</p>
+<p class="msg" aria-live="polite">Ask <span class="raw">Priya</span><span class="tok">[PERSON_1]</span> (<span class="raw">priya@acme.com</span><span class="tok">[EMAIL_1]</span>) to rotate the key <span class="raw">sk-live-8f3a21c9</span><span class="tok">[API_KEY_1]</span> before Friday.</p>
+<button class="toggle" id="btn" type="button" aria-pressed="false">Sanitize message</button>
+<small>Placeholders are restored in the model’s reply, so the user sees the real names.</small>
+</div>
+</header>
+
+<section>
+<h2>Projects</h2>
+<article class="proj">
+<h3>AI-Sanitized Enterprise Gateway</h3>
+<p class="tech">Next.js, TypeScript, Vitest, Groq</p>
+<p>A two-pass pipeline that removes sensitive data before it reaches a third-party model and restores it in the response.</p>
+<ul>
+<li>Regex detection for API keys, emails and phone numbers, plus NLP person-name detection with reversible placeholders.</li>
+<li>Found the NLP library missed 7 of 14 test names (including “Priya” and “Ramya”) and closed the gap with a phrase-pattern fallback.</li>
+<li>17 Vitest tests, including regression tests for a case-sensitivity bug and an overlapping-match ordering bug.</li>
+<li>Pluggable AI-provider interface for free local testing before using live models.</li>
+</ul>
+<p><a href="https://ai-sanitized-enterprise-gateway.vercel.app">Live demo</a> &nbsp; <a href="https://github.com/Jetti-RamyaSri/ai-sanitized-enterprise-gateway">Source on GitHub</a></p>
+</article>
+
+<article class="proj">
+<h3>AI Course &amp; Quiz Builder</h3>
+<p class="tech">Next.js, TypeScript, OpenAI API</p>
+<p>A full-stack quiz generator. The OpenAI key stays on the server behind an API route, output follows a JSON schema and is validated at runtime, and instructors can edit the generated content.</p>
+<p><a href="https://github.com/Jetti-RamyaSri/Ai-Course-and-Quiz-Creation">Source on GitHub</a></p>
+</article>
+
+<article class="proj">
+<h3>SCM Portal</h3>
+<p class="tech">Next.js, TanStack Query, React Hook Form, Zod, Vitest, React Testing Library, MSW</p>
+<p>A role-based sales-channel portal with a dashboard, user, dealer and commission management, OTP-protected changes, a shared API service layer and a full test setup. Built as an assessment project.</p>
+</article>
+</section>
+
+<section>
+<h2>Experience</h2>
+<div class="job">
+<h3>Frontend Developer, Synchroni Global IT Solutions</h3>
+<p class="when">Jul 2024 to Jul 2026, Hyderabad</p>
+<ul>
+<li>Owned content creation and consumption flows on an AI-integrated CMS/LMS platform built by 35 engineers, covering 100+ courses and 7 content types.</li>
+<li>Built the AI course and presentation creation flows with API and WebSocket integration, including loading, preview, editing and error states.</li>
+<li>Cut load time on content-heavy pages by 33%+ (about 90s to under 60s) with lazy loading.</li>
+<li>Moved a three-level gamification system from local state to Redux, which gave app-wide consistency and real-time progress updates.</li>
+<li>Built a reusable UI library of 15+ components, used across 20+ CMS features, improving development speed by up to 60%.</li>
+<li>Turned Figma designs into responsive Material UI components, and used Postman to isolate backend issues before escalating them.</li>
+<li>Owned React Native LMS content rendering and integrated an AI chatbot for video summaries.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>Skills</h2>
+<dl class="skills">
+<dt>Frontend</dt><dd>HTML5, CSS3, JavaScript (ES6+), React, Next.js, TypeScript, Tailwind CSS, Material UI, React Native, responsive and cross-browser design</dd>
+<dt>State and architecture</dt><dd>Redux Toolkit, React Hooks, reusable component libraries, REST APIs with Axios</dd>
+<dt>AI integration</dt><dd>OpenAI API, Groq API, structured output with runtime validation, data sanitization</dd>
+<dt>Testing and tools</dt><dd>Vitest, React Testing Library, MSW, Playwright, Postman, Git, Figma, Agile/Scrum</dd>
+</dl>
+</section>
+
+<section>
+<h2>Education</h2>
+<p>B.E. in Electronics &amp; Communication, MVSR Engineering College, Hyderabad, 2024.</p>
+</section>
+
+<footer>Open to frontend and AI-integrated web roles. Email me at <a href="mailto:ramyasrijetti31@gmail.com">ramyasrijetti31@gmail.com</a>.</footer>
+</main>
+<script>
+(function(){
+var d=document.getElementById('demo'),b=document.getElementById('btn');
+b.addEventListener('click',function(){
+var on=d.classList.toggle('on');
+b.setAttribute('aria-pressed',on);
+b.textContent=on?'Show original message':'Sanitize message';
+});
+})();
+</script>
+</body>
+</html>
